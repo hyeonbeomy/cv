@@ -18,7 +18,7 @@
 {{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
 {{ end }}
 
-<meta name="description" content="{{ or .Params.description site.Params.description | strings.TrimSpace }}">
+<meta name="description" content="{{ or .Description site.Params.description | strings.TrimSpace }}">
 
 {{ if .Param "fediverse" }}
 <meta name="fediverse:creator" content="{{ .Params.Fediverse }}">
