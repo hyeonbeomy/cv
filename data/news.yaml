@@ -1,0 +1,57 @@
+# News, newest first. The first item is also shown as "Latest news" at the
+# top of the home page; the home page lists the six most recent and folds
+# the rest under "Earlier news".
+#
+# `date` is shown as written. `text` is one line of Markdown:
+#   [label](https://…) for links, *Title* for titles of papers and talks.
+
+- date: "2026.11.17"
+  text: "Attended [AsiaHaptics 2026](https://asiahaptics2026.org/) in Songdo, Incheon, and organized the panel workshop [*Augmented Body Parts: VR Embodiment through Haptics*](https://asiahaptics2026.org/workshopsTutorials) as lead organizer, together with co-organizers Seungwoo Je and Seungjae Oh. Thanks to everyone who joined! 🙌"
+
+- date: "2026.09.17"
+  text: "Gave a lightning talk at the [NRF-ASPIRE Workshop *Listening through the Body*](https://xr.prototyping.id/) hosted by KAIST make Lab. Thanks for the invitation! 🎤"
+
+- date: "2026.09.01"
+  text: "Our poster *Tactile Voice Timbre: Haptic Speaker Signatures for Captioned Multi-Speaker Video* was accepted to UIST 2026! 🎉"
+
+- date: "2026.04.12~19"
+  text: "Had a great time at CHI 2026 and came back with fresh ideas and inspiring conversations! ✨"
+
+- date: "~2025.02.12"
+  text: "Recruiting participants for the [CHI 2026 workshop *Augmented Body Parts: Bridging VR Embodiment and Wearable Robotics* (embodied interaction, augmented bodies, human body augmentation).](https://sites.google.com/view/augmented-body-parts/)"
+
+- date: "2025.11.27~29"
+  text: "Visited SUSTech and engaged with passionate researchers at the School of Design, sharing ideas and presenting my new project! ✨"
+
+- date: "2025.10.29"
+  text: "Introduced qualitative research methodologies for HCI at UNIST’s Department of Computer Science. Thanks for the invitation!"
+
+- date: "2025.09.28~"
+  text: "Attended UIST 2025 in Busan and demoed a new music–haptics feedback system powered by an Audio Decomposition Model! 🎧✨"
+
+- date: "2025.08.27"
+  text: "Selected for the ETRI Early-Career Researcher Program and began a new human-body–augmentation project as Project Investigator! 🧠🔧"
+
+- date: "2025.07.05~09"
+  text: "Presented a new paper at DIS 2025 in Madeira — pushing toward more inclusive music experiences! 🎵🌍"
+
+- date: "2025.06.05"
+  text: "Demonstrated a system that decomposes instrument stems and delivers them as haptic feedback at the 2025 ETRI Conference."
+
+- date: "2024.10.13~16"
+  text: "Joined UIST 2024 in Pittsburgh and came back full of new inspiration! 💡"
+
+- date: "2024.07.01"
+  text: "Started a new chapter as a Researcher in ETRI’s Enhancing Sensory & Perception Technology Section! 🚀"
+
+- date: "2024.06.26~27"
+  text: "Presented haptic technologies for improving music experiences for DHH individuals at the ETRI Conference."
+
+- date: "2023.11.12~15"
+  text: "Attended SIGGRAPH Asia 2023 and gained lots of insight and motivation from cutting-edge research. ✨"
+
+- date: "2023.09.01"
+  text: "Began a new journey as a Post-doc Researcher at ETRI."
+
+- date: "2023.02.17"
+  text: "Completed my Ph.D. and officially started my post-doctoral research journey! 🎓🔥"

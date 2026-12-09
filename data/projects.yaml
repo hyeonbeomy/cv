@@ -1,0 +1,76 @@
+# Projects, newest first. Shown in full on the Projects page and as a short
+# list on the home page.
+#
+# Fields
+#   id           required   used for the #anchor on the Projects page
+#   period       required   shown in the left column
+#   title        required
+#   role         required
+#   lead         optional   true → the role is emphasized (you led the project)
+#   description  required   Markdown allowed
+#   note         optional   a second, quieter paragraph
+#   image        optional   file in assets/images/ (resized at build time)
+#   image_alt    optional   describe the image for screen readers
+#   links        optional   list of { label, url }
+
+- id: "extended-artificial-bodies"
+  period: "2026 – Present"
+  title: "Adaptive Control Interfaces for Extended Artificial Bodies"
+  role: "Project Investigator"
+  lead: true
+  image: "abp_abstract.webp"
+  image_alt: "Concept image for the extended artificial bodies project"
+  description: "Leading a newly awarded project on intuitive control and embodiment for wearable robotic body extensions such as a third arm or tail. The current phase uses AI-driven movement mapping and VR simulation to study control strategies, user adaptation, and future wearable robot interaction."
+  links:
+    - label: "CHI EA 2026"
+      url: "https://sites.google.com/view/augmented-body-parts/"
+
+- id: "multisensory-music"
+  period: "2024 – 2025"
+  title: "Multisensory Music Experience for Deaf and Hard-of-Hearing People"
+  role: "Research and System Design"
+  image: "deaf_music.png"
+  image_alt: "Multisensory music accessibility system for deaf and hard-of-hearing people"
+  description: "Developing technologies that translate rhythm, melody, harmony, and timbre into visual and haptic feedback. The project also explores sustainable educational tools that support music participation, auditory training, and everyday accessibility."
+  links:
+    - label: "UIST 2025 Demo"
+      url: "https://dl.acm.org/doi/10.1145/3746058.3758996"
+    - label: "DIS 2025"
+      url: "https://dl.acm.org/doi/10.1145/3715336.3735757"
+    - label: "IJHCI 2025"
+      url: "https://www.tandfonline.com/doi/full/10.1080/10447318.2025.2452192"
+
+- id: "museum-interaction"
+  period: "2018 – 2022"
+  title: "Multisensory Museum Interaction and Exhibition Technology"
+  role: "Thesis Project and R&D Lead"
+  image: "wonderscope_representative.jpeg"
+  image_alt: "Representative image of the WonderScope museum interaction project"
+  description: "My doctoral research on near-surface AR for museum exhibits. Over five years, I led day-to-day research, prototyping, and project coordination, resulting in a series of museum interaction prototypes and real-world exhibition applications."
+  note: "Thesis project with long-term hands-on management and implementation, leading to outputs at DIS, in Digital Creativity, and through the iF Design Award."
+  links:
+    - label: "DIS 2020"
+      url: "https://doi.org/10.1145/3357236.3395581"
+    - label: "Digital Creativity"
+      url: "https://www.tandfonline.com/doi/full/10.1080/14626268.2022.2039208"
+    - label: "iF Design Award 2023"
+      url: "https://ifdesign.com/en/winner-ranking/project/wonderscope/549128"
+
+- id: "vr-fire-fighting"
+  period: "2019"
+  title: "VR Fire-Fighting Training Interface"
+  role: "UX Research and Interface Concept Design"
+  image: "fire_fighting.png"
+  image_alt: "Concept interface for VR fire-fighting training"
+  description: "Developed a control room interface concept for VR fire-fighting training. The work included benchmarking training systems, analyzing future-oriented media references, and refining the interface through heuristic evaluation."
+
+- id: "playground-exhibition"
+  period: "2016 – 2018"
+  title: "Playground-Style Science Exhibition Content"
+  role: "Interaction Design and Prototyping"
+  description: "Designed embodied exhibition content around open-ended play, collaboration, and universal design. The project produced three interactive concepts - Sensory Playing Seesaw, Forest of Interaction, and Collaborative Jungle Gym - that turned movement into visible and audible learning experiences."
+  links:
+    - label: "Lumi Land Demo 1"
+      url: "https://vimeo.com/238697166?fl=pl&fe=vl"
+    - label: "Lumi Land Demo 2"
+      url: "https://vimeo.com/252464311?fl=pl&fe=vl"

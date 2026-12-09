@@ -1,26 +1,12 @@
-{{
-$CSS := slice
-(resources.Get "css/reset.css")
-(resources.Get "css/vars.css")
-(resources.Get "css/utils.css")
-(resources.Get "css/fonts.css")
-(resources.Get "css/main.css")
-(resources.Get "css/custom.css")
-(resources.Get "css/colors/default.css")
-}}
-
-{{ with .Site.Params.colorPalette }}
-
-{{ $path := printf "css/colors/%s.css" . }}
-{{ $CSS = $CSS | append (resources.Get $path)}}
-
-{{ end }}
-
-{{
-$combined := $CSS
-| resources.Concat "assets/combined.css"
-| minify
-| fingerprint
-}}
-
-<link rel="stylesheet" href="{{ $combined.RelPermalink }}" media="all">
+{{- /*
+  One bundled stylesheet. It is published under /assets/, and fonts.css
+  points at ../fonts/… relative to it, so font URLs resolve under any
+  base path (e.g. the /cv/ subpath on GitHub Pages).
+*/ -}}
+{{- $names := slice "fonts" "tokens" "base" "layout" "cv" "print" -}}
+{{- $css := slice -}}
+{{- range $names -}}
+  {{- $css = $css | append (resources.Get (printf "css/%s.css" .)) -}}
+{{- end -}}
+{{- $bundle := $css | resources.Concat "assets/site.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $bundle.RelPermalink }}">

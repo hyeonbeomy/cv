@@ -1,5 +1,5 @@
 baseURL = "https://hyeonbeomy.github.io/"   # TODO: 본인 도메인 또는 GitHub Pages 주소
-languageCode = "en-us"
+locale = "en-US"
 title = "HyeonBeom Yi🧑‍💻"
 
 # (선택) Google Analytics
@@ -12,12 +12,8 @@ tag = "tags"
 # 사이트 전체 메타 설명 (검색/OG 등)
 description = "Researcher in Haptics, XR, and Inclusive Music Interaction. " # TODO: 한 줄 요약
 
-# ====== Appearance (다크/라이트/팔레트) ======
-# auto | light | dark  (auto는 시스템 설정 따라감)
-theme = "dark"                                   # :contentReference[oaicite:4]{index=4}
-colorPalette = "default"                          # default | catpuccin | gruvebox | eink :contentReference[oaicite:5]{index=5}
-hideHeader = false                                # 헤더 숨기기 옵션(전역) :contentReference[oaicite:6]{index=6}
-                                          # 마크다운 지원 :contentReference[oaicite:8]{index=8}
+# ====== Appearance ======
+# 사이트는 단일 다크 테마입니다. 색·서체·간격은 assets/css/tokens.css 에서 조정합니다.
 
 # 홈에 특정 컬렉션(예: posts, projects) 노출하고 싶으면:
 # homeCollectionTitle = "Updates"
@@ -34,20 +30,8 @@ enabled = false
 showCurrentPage = true
 home = "Home"
 
-# ====== 소셜 아이콘(홈 인트로 하단에 아이콘) ======
-# 지원 아이콘 이름 예: github / linkedin / google-scholar / x / bluesky / youtube / instagram ...
-# 누락된 아이콘은 PR 요청 가능.  :contentReference[oaicite:15]{index=15}
-[[params.social]]
-name = "github"
-url = "https://github.com/hyeonbeomy"
-
-[[params.social]]
-name = "linkedin"
-url = "https://www.linkedin.com/in/hyeonbeom-yi-2633b8231/"
-
-[[params.social]]
-name = "google-scholar"
-url = "https://scholar.google.com/citations?user=fV53uIUAAAAJ&hl=ko"
+# ====== 프로필 / 연락처 링크 ======
+# 이름·소속·사진·이메일·Scholar·LinkedIn·GitHub 링크는 data/cv.yaml 의 profile 에서 관리합니다.
 
 # ====== 상단 메뉴 ======
 # Menu URLs are intentionally written WITHOUT a leading slash.
@@ -56,7 +40,7 @@ url = "https://scholar.google.com/citations?user=fV53uIUAAAAJ&hl=ko"
 # slash makes Hugo treat the value as already site-root-relative
 # and pass it through unchanged, which 404s under a subpath deploy.
 [[params.menu]]
-name = "home"
+name = "Home"
 url = ""
 
 [[params.menu]]
@@ -93,6 +77,5 @@ mermaidDarkTheme = "dark"
 # ====== Favicon 커스터마이즈 경로(선택) ======  :contentReference[oaicite:19]{index=19}
 # faviconPath = "img/icons"   # /static/img/icons/* 로 파일 배치
 
-[module]
-[[module.imports]]
-path = "github.com/tomfran/typo"
+# 테마(tomfran/typo) 모듈 import 는 제거했습니다. 필요한 레이아웃·에셋이 모두 이 저장소에
+# 들어 있어 Go 없이 `hugo server` 로 바로 미리보기할 수 있습니다.

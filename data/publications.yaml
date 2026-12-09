@@ -1,0 +1,190 @@
+# Publications, newest first. The Publications page groups them by `year`;
+# the home page shows the first five (or every entry marked `selected: true`,
+# if any entry has it).
+#
+# Fields
+#   year      required   number, used for grouping
+#   venue     required   short label shown in the left column, e.g. "DIS '26"
+#   title     required   no trailing period
+#   authors   required   as printed; the name in data/cv.yaml (profile.name) is highlighted
+#   url       optional   the title links here
+#   source    optional   extra citation text (journal, volume …); Markdown allowed
+#   note      optional   plain text, e.g. an equal-contribution note
+#   award     optional   e.g. "Honorable Mention"
+#   award_url optional   the award label links here
+#   links     optional   list of { label, url } shown under the entry
+#   selected  optional   true → listed on the home page
+
+- year: 2026
+  venue: "VRST '26 Poster"
+  title: "Finding the Way Through: A Walkable VR Testbed for Nonvisual Obstacle Negotiation"
+  authors: "Myung Jin (MJ) Kim, Mooseop Kim, HyeonBeom Yi, and Chi Yoon Jeong"
+  url: "https://dl.acm.org/doi/10.1145/3822517.3849923"
+
+- year: 2026
+  venue: "UIST '26 Poster"
+  title: "Tactile Voice Timbre: Haptic Speaker Signatures for Captioned Multi-Speaker Video"
+  authors: "HyeonBeom Yi, Han Shi, Seungwoo Je, Chang Hee Lee, Myung Jin (MJ) Kim, Chi Yoon Jeong, Sungyong Shin"
+  url: "https://dl.acm.org/doi/10.1145/3830397.3841810"
+
+- year: 2026
+  venue: "UIST '26"
+  title: "ExtenString: Enhancing String-Based Interaction with Virtual Screens through Remapping"
+  authors: "Han Shi, Hanzhong Luo, Xuesong Zhang, Quanyuan Zou, HyeonBeom Yi, Seungwoo Je"
+  url: "https://dl.acm.org/doi/10.1145/3830398.3830480"
+
+- year: 2026
+  venue: "DIS '26"
+  title: "Co-designing Haptics for Deaf and Hard-of-Hearing Music Education with a Reconfigurable Prototyping System"
+  authors: "Sungyong Shin*, HyeonBeom Yi*, Dasom Choi, Yoonji Lee, Chi Yoon Jeong, Changhee Lee, and Woohun Lee"
+  url: "https://dl.acm.org/doi/10.1145/3800645.3813055"
+  note: "* Both authors equally contributed"
+
+- year: 2026
+  venue: "CHI EA '26"
+  title: "Augmented Body Parts: Bridging VR Embodiment and Wearable Robotics"
+  authors: "HyeonBeom Yi, Myung Jin (MJ) Kim, Seungwoo Je, Seungjae Oh, Shuto Takashita, Hongyu Zhou, Marie Muehlhaus, Eyal Ofek, and Andrea Bianchi"
+  url: "https://dl.acm.org/doi/10.1145/3772363.3778688"
+  links:
+    - label: "Workshop Homepage"
+      url: "https://sites.google.com/view/augmented-body-parts/"
+
+- year: 2025
+  venue: "VRST '25 Poster"
+  title: "Seeing With Sound in Safe Virtual Environments: A Walk-In-Place VR Training System for Users With Visual Impairment Using the vOICe Algorithm"
+  authors: "Myung Jin Kim, Mooseop Kim, HyeonBeom Yi, and Chi Yoon Jeong"
+  url: "https://dl.acm.org/doi/10.1145/3756884.3770536"
+
+- year: 2025
+  venue: "UIST '25 Demo"
+  title: "Haptic Music Feedback through Audio Decomposition"
+  authors: "Sungyong Shin*, HyeonBeom Yi*, Junsuk Seo, Chi Yoon Jeong, Chang Hee Lee, Woohun Lee, and Juhan Nam"
+  url: "https://dl.acm.org/doi/10.1145/3746058.3758996"
+  note: "* Both authors equally contributed"
+
+- year: 2025
+  venue: "DIS '25"
+  title: "Toward More Inclusive Music Experience: Understanding Deaf and Hard-of-hearing Individuals' Everyday Music Activities"
+  authors: "HyeonBeom Yi, Dasom Choi, Soohyeon Yoo, Youngmi Song, Jun Woo Lee, Chi Yoon Jeong, and Sungyong Shin"
+  url: "https://dl.acm.org/doi/10.1145/3715336.3735757"
+
+- year: 2025
+  venue: "CHI '25"
+  title: "ReachPad: Interacting with Multiple Virtual Screens using a Single Physical Pad through Haptic Retargeting"
+  authors: "Han Shi, Hanzhong Luo, HyeonBeom Yi, Seungwoo Je"
+  url: "https://dl.acm.org/doi/10.1145/3706598.3713629"
+
+- year: 2025
+  venue: "IJHCI '25"
+  title: "Enhancing Pitch Perception and Melodic Reproduction of Hard-of-Hearing Individuals Using a Vibrotactile Glove"
+  authors: "Shin, Sungyong, Sunwoo Baek, Sohyun Park, HyeonBeom Yi, Hyungcheol Shin, and Woohun Lee"
+  url: "https://www.tandfonline.com/doi/full/10.1080/10447318.2025.2452192"
+  source: "*International Journal of Human–Computer Interaction*, February, 1–18."
+
+- year: 2024
+  venue: "CHI '24"
+  title: "Viewer2Explorer: Designing a Map Interface for Spatial Navigation in Linear 360 Museum Exhibition Video"
+  authors: "Chaeeun Lee, Jinwook Kim, HyeonBeom Yi, and Woohun Lee"
+  url: "https://dl.acm.org/doi/10.1145/3613904.3642952"
+
+- year: 2023
+  venue: "CHI PLAY '23"
+  title: "ExpanStick: Augmenting Gamepad Thumbstick using Force at the Limit"
+  authors: "Youngbo Aram Shim, Sangyoon Lee, HyeonBeom Yi, and Geehyuk Lee"
+  url: "https://dl.acm.org/doi/10.1145/3611042"
+  source: "Proc. ACM Hum.-Comput. Interact. 7."
+
+- year: 2023
+  venue: "KHC '23"
+  title: "Investigating the feasibility of force input using hand flexion and extension"
+  authors: "Sungwoo Kang, Buyoung Mun, HyeonBeom Yi, Geehyuk Lee, Jaeyeon Lee"
+  source: "Korea Haptics Conference"
+
+- year: 2022
+  venue: "SIGGRAPH '22 ET"
+  title: "WonderScope: Practical Near-surface AR Device for Museum Exhibits"
+  authors: "HyeonBeom Yi, Yeeun Shin, Sehee Lee, Eunhye Youn, Auejin Ham, Geehyuk Lee, and Woohun Lee"
+  url: "https://dl.acm.org/doi/10.1145/3532721.3535564"
+  award: "Honorable Mention"
+  award_url: "https://s2022.siggraph.org/program/emerging-technologies/"
+
+- year: 2022
+  venue: "Digital Creativity"
+  title: "SurfaceLens: near-surface spatial interaction with science museum exhibits"
+  authors: "HyeonBeom Yi, Seung Hyeon Han, Min Kyoung Park & Woohun Lee"
+  url: "https://www.tandfonline.com/doi/full/10.1080/14626268.2022.2039208"
+  source: "Digital Creativity 33:1."
+
+- year: 2020
+  venue: "DIS '20"
+  title: "Scienscope: Hand-Held Mediation Device for Facilitating Exploratory Behaviors with Exhibits in Museum Visitors"
+  authors: "HyeonBeom Yi, Jaehoon Pyun, Chaeeun Lee, and Woohun Lee"
+  url: "https://doi.org/10.1145/3357236.3395581"
+
+- year: 2020
+  venue: "DIS '20 Demo"
+  title: "A Demonstration of SoundWear: Wearable Device Using Sound Augmentation to Enrich Open-ended Outdoor Play Experience of Children"
+  authors: "Jiwoo Hong, HyeonBeom Yi, Jaehoon Pyun, and Woohun Lee"
+  url: "https://dl.acm.org/doi/10.1145/3393914.3397092"
+
+- year: 2020
+  venue: "DIS '20"
+  title: "SoundWear: Effect of Non-speech Sound Augmentation on the Outdoor Play Experience of Children"
+  authors: "Jiwoo Hong, HyeonBeom Yi, Jaehoon Pyun, and Woohun Lee"
+  url: "https://doi.org/10.1145/3357236.3395541"
+  award: "Honorable Mention"
+
+- year: 2019
+  venue: "VRST '19"
+  title: "DexController: Designing a VR Controller with Grasp-Recognition for Enriching Natural Game Experience"
+  authors: "HyeonBeom Yi, Jiwoo Hong, Hwan Kim, and Woohun Lee"
+  url: "https://dl.acm.org/doi/10.1145/3359996.3364263"
+
+- year: 2019
+  venue: "VRST '19 Demo"
+  title: "DexController: Hand-Held Controller Recognizing Grasp-Pose and Grasp-Force in Virtual Reality Defense Game"
+  authors: "HyeonBeom Yi, Jiwoo Hong, and Woohun Lee"
+  url: "https://dl.acm.org/doi/10.1145/3359996.3365031"
+
+- year: 2019
+  venue: "DIS '19"
+  title: "Designing Internal Structure of Chocolate and Its Effect on Food Texture"
+  authors: "Yujin Lee, Jee Bin Yim, Daye Kang, HyeonBeom Yi, and Daniel Saakes"
+  url: "https://doi.org/10.1145/3301019.3323896"
+
+- year: 2018
+  venue: "SIGGRAPH '18 ET"
+  title: "HapCube: A Tactile Actuator Providing Tangential and Normal Pseudo-Force Feedback on a Fingertip"
+  authors: "Hwan Kim, HyeonBeom Yi, Richard Chulwoo Park, and Woohun Lee"
+  url: "https://doi.org/10.1145/3214907.3214922"
+
+- year: 2018
+  venue: "CHI '18"
+  title: "HapCube: A Wearable Tactile Device to Provide Tangential and Normal Pseudo-Force Feedback on a Fingertip"
+  authors: "Hwan Kim, HyeonBeom Yi, Hyein Lee, and Woohun Lee"
+  url: "https://doi.org/10.1145/3173574.3174075"
+  award: "Honorable Mention"
+
+- year: 2018
+  venue: "CHI EA '18"
+  title: "HapCube: A Fingertip-Sized Tactile Device Providing 2+1 Dimensional Pseudo-Force Feedback"
+  authors: "Hwan Kim, HyeonBeom Yi, Hyein Lee, and Woohun Lee"
+  url: "https://doi.org/10.1145/3170427.3186511"
+
+- year: 2017
+  venue: "DIS '17"
+  title: "Applying Real-Time Text on Instant Messaging for a Rapid and Enriched Conversation Experience"
+  authors: "Chang Min Kim, HyeonBeom Yi, Ji-Won Nam, and Geehyuk Lee"
+  url: "https://doi.org/10.1145/3064663.3064679"
+
+- year: 2017
+  venue: "CHI '17"
+  title: "Recording and Sharing Non-Visible Information on Body Movement while Skateboarding"
+  authors: "Hyung Kun Park, HyeonBeom Yi, and Woohun Lee"
+  url: "https://doi.org/10.1145/3025453.3025476"
+
+- year: 2017
+  venue: "CHI EA '17"
+  title: "Motion Log Skateboard: Visualizing Pressure Distribution of Skateboarding"
+  authors: "Hyung Kun Park, HyeonBeom Yi, and Woohun Lee"
+  url: "https://doi.org/10.1145/3027063.3052960"

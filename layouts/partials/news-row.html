@@ -1,0 +1,5 @@
+{{- /* One news row: an entry from data/news.yaml. */ -}}
+<li class="row">
+  <p class="row-key">{{ .date }}</p>
+  <p class="row-body">{{ .text | markdownify }}</p>
+</li>

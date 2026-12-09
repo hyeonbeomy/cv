@@ -1,0 +1,50 @@
+{{ define "main" }}
+
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}
+  <div class="lead">{{ . }}</div>
+  {{- end }}
+</header>
+
+<ol class="rows projects" role="list">
+  {{- range hugo.Data.projects }}
+  <li class="row project" id="{{ .id }}">
+    <p class="row-key">{{ .period }}</p>
+    <div class="row-body project-body">
+      <div class="project-text">
+        <h2 class="row-title">{{ .title }}</h2>
+        <p class="project-role{{ if .lead }} is-lead{{ end }}">{{ .role }}</p>
+        <p class="project-desc">{{ .description | markdownify }}</p>
+        {{- with .note }}
+        <p class="project-note">{{ . | markdownify }}</p>
+        {{- end }}
+        {{- with .links }}
+        <ul class="link-list" role="list">
+          {{- range . }}
+          <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}</a></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </div>
+      {{- $alt := .image_alt | default .title }}
+      {{- with .image }}
+      {{- with resources.Get (printf "images/%s" .) }}
+      {{- $small := .Fit "480x1200 webp q82" }}
+      {{- $large := .Fit "960x2400 webp q80" }}
+      {{- $full := .Fit "1800x1800 webp q85" }}
+      <a class="project-figure" href="{{ $full.RelPermalink }}" target="_blank" rel="noopener">
+        <img src="{{ $small.RelPermalink }}"
+          srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+          sizes="(min-width: 40rem) 240px, calc(100vw - 3.25rem)"
+          width="{{ $small.Width }}" height="{{ $small.Height }}"
+          alt="{{ $alt }}" loading="lazy" decoding="async">
+      </a>
+      {{- end }}
+      {{- end }}
+    </div>
+  </li>
+  {{- end }}
+</ol>
+
+{{ end }}

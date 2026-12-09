@@ -1,5 +1,7 @@
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 
 {{/* Head start hook */}}
 {{ partial "functions/get_hook.html" (dict "hook" "head_start" "context" .) }}
@@ -16,11 +18,7 @@
 {{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
 {{ end }}
 
-{{- if .IsHome -}}
-<meta name="description" content="{{ site.Params.Description }}"/>
-{{- else -}}
-<meta name="description" content="{{ .Params.Description }}"/>
-{{- end }}
+<meta name="description" content="{{ or .Params.description site.Params.description | strings.TrimSpace }}">
 
 {{ if .Param "fediverse" }}
 <meta name="fediverse:creator" content="{{ .Params.Fediverse }}">
@@ -37,6 +35,10 @@
 <link rel="canonical" href="{{ .Permalink }}"/>
 
 {{ template "partials/opengraph.html" . }}
+
+{{/* The text face is needed for the first paint; fetch it alongside the CSS. */}}
+<link rel="preload" as="font" type="font/woff2" crossorigin
+    href="{{ "fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-latin.woff2" | relURL }}">
 
 {{ partialCached "head/css.html" . }}
 {{ partialCached "head/js.html" . }}

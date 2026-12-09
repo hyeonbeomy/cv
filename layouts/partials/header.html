@@ -1,30 +1,47 @@
-{{/* Header */}}
+{{- /* Masthead (who this is) and the sticky tab bar (where you are). */ -}}
+{{- $p := hugo.Data.cv.profile -}}
+{{- $page := . -}}
 
-<div class="header">
+<header class="masthead{{ if not .IsHome }} is-compact{{ end }}">
+  {{- with resources.Get (printf "images/%s" $p.photo) }}
+  {{- $small := .Fill "240x300 webp q82 Top" }}
+  {{- $large := .Fill "480x600 webp q80 Top" }}
+  <img class="masthead-photo" src="{{ $small.RelPermalink }}"
+    srcset="{{ $small.RelPermalink }} 240w, {{ $large.RelPermalink }} 480w"
+    sizes="(min-width: 40rem) 120px, 84px" width="240" height="300"
+    alt="{{ $p.photo_alt }}" decoding="async"
+    {{- if $page.IsHome }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+  {{- end }}
 
-    {{ if or (not (.Param "hideHeader")) .IsHome }}
+  <div class="masthead-id">
+    {{- if .IsHome }}
+    <h1 class="masthead-name">{{ $p.name }}</h1>
+    {{- else }}
+    <p class="masthead-name"><a href="{{ "" | relURL }}">{{ $p.name }}</a></p>
+    {{- end }}
+    <p class="masthead-tagline">{{ $p.tagline }}</p>
+    {{- with $p.affiliation }}
+    <p class="masthead-org">{{ . }}</p>
+    {{- end }}
+    {{- with $p.themes }}
+    <p class="masthead-themes"><span class="visually-hidden">Research themes: </span>{{ delimit . ", " }}</p>
+    {{- end }}
+  </div>
 
-    <h1 class="header-title">
-        <a href="{{ site.BaseURL }}">{{ site.Title }}</a>
-    </h1>
+  {{- with $p.links }}
+  <ul class="masthead-links" role="list">
+    {{- range . }}
+    <li><a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="me noopener noreferrer"{{ end }}>{{ .label }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</header>
 
-    <div class="header-menu">
-        {{ $currentPage := . }}
-
-        {{ with site.Params.menu }}
-        {{ range . }}
-
-        <p
-            class="small {{ if eq .name (lower $currentPage.Name) }} bold {{end}}">
-            <a href="{{ .url | relURL }}" {{ if and (isset . "newTab") .newTab
-                }}target="_blank" rel="noopener noreferrer" {{ end }}>
-                /{{.name }}
-            </a>
-        </p>
-        {{ end }}
-        {{ end }}
-    </div>
-
-    {{ end }}
-
-</div>
+<nav class="tabs" aria-label="Pages">
+  <ul role="list">
+    {{- range site.Params.menu }}
+    {{- $href := .url | relURL }}
+    <li><a href="{{ $href }}"{{ if eq $href $page.RelPermalink }} aria-current="page"{{ end }}>{{ .name }}</a></li>
+    {{- end }}
+  </ul>
+</nav>

@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{- $pubs := hugo.Data.publications -}}
+{{- $years := slice -}}
+{{- range $pubs }}{{ if not (in $years .year) }}{{ $years = $years | append .year }}{{ end }}{{ end }}
+
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}
+  <div class="lead">{{ . }}</div>
+  {{- end }}
+  <nav class="jump" aria-label="Jump to year">
+    <ul role="list">
+      {{- range $years }}
+      <li><a href="#{{ . }}">{{ . }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+</header>
+
+{{ range $y := $years }}
+<section class="sec" aria-labelledby="{{ $y }}">
+  <h2 class="sec-title year" id="{{ $y }}">{{ $y }}</h2>
+  <ol class="rows" role="list">
+    {{- range where $pubs "year" $y }}
+    {{ partial "pub.html" (dict "pub" . "level" 3) }}
+    {{- end }}
+  </ol>
+</section>
+{{ end }}
+
+{{ end }}

@@ -1,0 +1,421 @@
+/* CV content: sections, the two-column rows, publications, projects, news. */
+
+/* ---- Rows: a fixed left column (date or venue) and the entry beside it ---- */
+.rows {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.rows-tight {
+  gap: 0.7rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  column-gap: var(--gap);
+  align-items: baseline;
+}
+
+.row-key {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.row-title {
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+.row-title a {
+  padding-block: 0.1rem; /* single-line titles still give a 24px-tall target */
+  text-decoration: none;
+}
+
+.row-title a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--accent);
+}
+
+/* Stand-alone links in the left column: taller hit area, same line box. */
+.row-key a {
+  padding-block: 0.4rem;
+}
+
+.row-sub {
+  margin-top: 0.1rem;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.row-note {
+  margin-top: 0.2rem;
+  font-size: var(--fs-note);
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.rows-tight .row-body {
+  font-size: var(--fs-small);
+  text-wrap: pretty;
+}
+
+/* Emphasis for "I led this" */
+.is-lead {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+/* ---- Sections ---- */
+.sec {
+  margin-top: 2.75rem;
+}
+
+.sec-title {
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-h2);
+}
+
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sec-head .sec-title {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.sec-more {
+  display: inline-block;
+  padding-block: 0.2rem;
+  font-size: var(--fs-note);
+  color: var(--ink-2);
+}
+
+.sec-more:hover {
+  color: var(--ink);
+}
+
+/* ---- Home intro ---- */
+.lead {
+  max-width: 46rem;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.lead > * + * {
+  margin-top: 0.8em;
+}
+
+.intro .rows {
+  margin-top: 1.75rem;
+}
+
+.interests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.2rem 1.5rem;
+  font-size: var(--fs-small);
+}
+
+.latest {
+  font-size: var(--fs-small);
+}
+
+.latest .when {
+  margin-right: 0.35em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--ink-2);
+}
+
+/* ---- Page head (Publications, Projects) ---- */
+.page-head h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.2;
+}
+
+.page-head .lead {
+  margin-top: 0.6rem;
+  font-size: var(--fs-title);
+  color: var(--ink-2);
+}
+
+.jump {
+  margin-top: 0.9rem;
+}
+
+.jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+}
+
+.jump a {
+  display: inline-block;
+  padding: 0.45rem 0;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.jump a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+/* ---- Publications ---- */
+.pub .venue {
+  display: block;
+  color: var(--ink);
+}
+
+.pub .award {
+  display: block;
+  color: var(--accent);
+}
+
+.authors {
+  margin-top: 0.2rem;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+  text-wrap: pretty; /* no lone surname on the last line */
+}
+
+/* Own name in author lists: the terminal's bold color. */
+.me {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--ink-2);
+}
+
+.link-list a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+.link-list a:hover {
+  color: var(--ink);
+}
+
+/* Year headings on the Publications page are data, so they are set in mono. */
+.sec-title.year {
+  font-family: var(--font-mono);
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+/* ---- Projects ---- */
+.projects {
+  gap: 0;
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.project {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.project:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.project-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  column-gap: 1.75rem;
+  align-items: start;
+}
+
+.project-text:only-child {
+  grid-column: 1 / -1;
+}
+
+.project .row-title {
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.project-role {
+  margin-top: 0.25rem;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.project-role.is-lead {
+  color: var(--accent);
+}
+
+.project-desc {
+  margin-top: 0.7rem;
+  text-wrap: pretty;
+}
+
+.project-note {
+  margin-top: 0.55rem;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.project .link-list {
+  margin-top: 0.55rem;
+}
+
+.project-figure {
+  display: block;
+  margin-top: 0.3rem;
+  border: 1px solid var(--line);
+}
+
+.project-figure:hover {
+  border-color: var(--line-strong);
+}
+
+.project-figure img {
+  width: 100%;
+}
+
+/* ---- Reviewer ---- */
+.track {
+  color: var(--ink-3);
+}
+
+/* ---- "Earlier news" disclosure ---- */
+.more {
+  margin-top: 0.9rem;
+}
+
+.more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--ink-2);
+  cursor: pointer;
+  list-style: none;
+}
+
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more > summary::before {
+  content: "+";
+  width: 0.5rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.more[open] > summary::before {
+  content: "−";
+}
+
+.more > summary:hover {
+  color: var(--ink);
+}
+
+.more > .rows {
+  margin-top: 0.3rem;
+}
+
+/* ---- Touch screens: taller hit areas for the small stand-alone links ---- */
+@media (pointer: coarse) {
+  .jump a,
+  .link-list a {
+    padding-block: 0.75rem;
+  }
+
+  .sec-more {
+    padding-block: 0.65rem;
+  }
+
+  .row-key a {
+    padding-block: 0.9rem;
+  }
+}
+
+/* ---- Mid widths: the project image drops below its text ---- */
+@media (max-width: 56rem) {
+  .project-body {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.1rem;
+  }
+
+  .project-figure {
+    max-width: 24rem;
+  }
+}
+
+/* ---- Narrow screens: the left column moves above the entry ---- */
+@media (max-width: 40rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.15rem;
+  }
+
+  .rows {
+    gap: 1.15rem;
+  }
+
+  .rows-tight {
+    gap: 0.85rem;
+  }
+
+  .sec {
+    margin-top: 2.25rem;
+  }
+
+  .interests {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pub .venue,
+  .pub .award {
+    display: inline;
+  }
+
+  .pub .award {
+    margin-left: 0.75rem;
+  }
+
+  .project-figure {
+    max-width: none;
+  }
+
+  .project {
+    padding: 1.4rem 0;
+  }
+}

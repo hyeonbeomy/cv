@@ -1,0 +1,65 @@
+/*
+  Design tokens.
+  The look borrows from a translucent terminal window: near-white text on
+  black glass over a soft gradient, one peach accent, square corners.
+  Change a value here and it changes everywhere.
+*/
+:root {
+  color-scheme: dark;
+
+  /* Color */
+  --ink: #ededed;                        /* primary text */
+  --ink-2: #b8b8b8;                      /* secondary text */
+  --ink-3: #979797;                      /* tertiary text (still ≥ 4.5:1 on the glass) */
+  --accent: #ffa06f;                     /* peach: own name, awards, current tab, focus */
+  --pane: rgba(0, 0, 0, 0.58);           /* the glass */
+  --bar: rgba(0, 0, 0, 0.6);             /* sticky tab bar (blurred) */
+  --line: rgba(255, 255, 255, 0.11);     /* hairlines (decorative) */
+  --line-strong: rgba(255, 255, 255, 0.45); /* link underlines, markers: ≥ 3:1 on the glass */
+  --wall: #06060a;                       /* wallpaper base, under the gradient */
+
+  /* Type */
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI",
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "Monaspace Argon", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-meta: 0.8125rem;                  /* 13px  dates, venues, tabs (mono) */
+  --fs-note: 0.875rem;                   /* 14px  notes under an entry */
+  --fs-small: 0.9375rem;                 /* 15px  second lines: authors, details */
+  --fs-body: 1rem;                       /* 16px */
+  --fs-title: 1.0625rem;                 /* 17px  entry titles */
+  --fs-lead: 1.125rem;                   /* 18px  bio */
+  --fs-h2: 1.3125rem;                    /* 21px  section headings */
+  --fs-h1: 1.75rem;                      /* 28px  page titles */
+  --fs-name: 2.25rem;                    /* 36px  the name */
+
+  /* Space */
+  --pad: 3rem;                           /* window padding, left and right */
+  --gutter: 10rem;                       /* the date / venue column */
+  --gap: 1.5rem;                         /* between that column and the entry */
+  --bar-h: 3rem;                         /* height of the sticky tab bar */
+}
+
+@media (max-width: 56rem) {
+  :root {
+    --pad: 2rem;
+    --gutter: 9.25rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --pad: 1.125rem;
+    --fs-name: 1.625rem;
+    --fs-h1: 1.5rem;
+    --fs-h2: 1.1875rem;
+    --fs-lead: 1.0625rem;
+  }
+}
+
+/* The smallest phones (320px wide): keep the name on one line. */
+@media (max-width: 22.5rem) {
+  :root {
+    --fs-name: 1.4375rem;
+  }
+}

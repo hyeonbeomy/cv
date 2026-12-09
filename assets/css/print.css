@@ -1,0 +1,67 @@
+/* Printing or saving as PDF: plain black on white, no chrome. */
+@page {
+  margin: 15mm 14mm;
+}
+
+@media print {
+  :root {
+    --ink: #000;
+    --ink-2: #333;
+    --ink-3: #555;
+    --accent: #000;
+    --pane: transparent;
+    --line: #bbb;
+    --line-strong: #888;
+    --wall: #fff;
+    --pad: 0.2rem; /* keeps glyphs off the very edge of the page box */
+  }
+
+  html {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  body::before,
+  .tabs,
+  .skip-link,
+  .more > summary,
+  .project-figure {
+    display: none;
+  }
+
+  .window {
+    max-width: none;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .masthead {
+    background-image: none;
+    padding-top: 0;
+  }
+
+  .masthead-links a,
+  a {
+    text-decoration: none;
+  }
+
+  .me,
+  .is-lead {
+    text-decoration: underline;
+  }
+
+  .project-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row,
+  .project {
+    break-inside: avoid;
+  }
+
+  .sec-title,
+  .sec-head {
+    break-after: avoid;
+  }
+}

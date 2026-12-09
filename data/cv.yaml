@@ -1,0 +1,85 @@
+# CV facts for the masthead and the home page.
+# Edit values here; the page structure lives in layouts/_default/home.html
+# and layouts/partials/header.html.
+
+profile:
+  name: "HyeonBeom Yi"            # also the name highlighted in author lists
+  tagline: "HCI Researcher at ETRI"
+  affiliation: "Electronics and Telecommunications Research Institute"
+  photo: "me.jpeg"                # file in assets/images/ (resized at build time)
+  photo_alt: "Portrait of HyeonBeom Yi"
+  themes:
+    - "Haptics"
+    - "XR Interaction"
+    - "Human Augmentation"
+  links:
+    - label: "ihb0523@gmail.com"
+      url: "mailto:ihb0523@gmail.com"
+    - label: "Google Scholar"
+      url: "https://scholar.google.com/citations?user=fV53uIUAAAAJ&hl=ko"
+    - label: "LinkedIn"
+      url: "https://www.linkedin.com/in/hyeonbeom-yi-2633b8231/"
+    - label: "GitHub"
+      url: "https://github.com/hyeonbeomy"
+
+interests:
+  - "Haptics for XR and music experience"
+  - "Designing XR interaction"
+  - "Embodied interaction for human augmentation"
+  - "UX for emerging technology"
+
+# Newest first. `detail` is optional.
+experience:
+  - period: "2024.07 – Present"
+    title: "Researcher, ETRI"
+    detail: "Sensory Augmentation · Music Experience for Deaf and Hard-of-Hearing"
+  - period: "2023.09 – 2024.06"
+    title: "Post-doc Researcher, ETRI"
+  - period: "2023.03 – 2023.08"
+    title: "Post-doc Researcher, KAIST"
+    detail: "Department of Industrial Design"
+
+education:
+  - period: "2018.02 – 2023.02"
+    title: "Ph.D. in Human-Computer Interaction"
+    detail: "Department of Industrial Design, KAIST"
+  - period: "2016.03 – 2018.02"
+    title: "M.S. in Human-Computer Interaction"
+    detail: "Department of Industrial Design, KAIST"
+  - period: "2012.02 – 2016.02"
+    title: "B.S. in Industrial Design"
+    detail: "Department of Industrial Design, KAIST"
+
+# `url` is optional and links the award name.
+awards:
+  - year: 2023
+    title: "iF Design Award"
+    url: "https://ifdesign.com/en/winner-ranking/project/wonderscope/549128"
+    detail: "WonderScope: XR Device for Museum Visiting"
+  - year: 2023
+    title: "KAIST College of Engineering Ph.D. Dissertation Award"
+    detail: "Designing Near-surface AR Interaction for Enhancing Museum Visitor Experience"
+  - year: 2022
+    title: "ACM SIGGRAPH Honorable Mention"
+    url: "https://s2022.siggraph.org/program/emerging-technologies/"
+    detail: "WonderScope: Practical Near-surface AR Device for Museum Exhibits"
+  - year: 2020
+    title: "ACM DIS Honorable Mention"
+    detail: "SoundWear: Non-speech Sound Augmentation for Children's Outdoor Play"
+  - year: 2018
+    title: "ACM SIGCHI Honorable Mention"
+    detail: "HapCube: Wearable Tactile Device for Pseudo-Force Feedback on a Fingertip"
+
+# Grouped by year on the page. `track` is optional (shown dimmer after the venue).
+reviewer:
+  - { year: 2027, venue: "CHI" }
+  - { year: 2027, venue: "TEI" }
+  - { year: 2026, venue: "SIGGRAPH Asia", track: "ET" }
+  - { year: 2026, venue: "DIS", track: "Student Design Competition" }
+  - { year: 2025, venue: "SIGGRAPH Asia", track: "ET" }
+  - { year: 2025, venue: "DIS" }
+  - { year: 2025, venue: "CHI", track: "Design" }
+  - { year: 2024, venue: "DIS" }
+  - { year: 2024, venue: "CHI", track: "LBW" }
+  - { year: 2023, venue: "Digital Creativity" }
+  - { year: 2021, venue: "CHI PLAY", track: "WIP" }

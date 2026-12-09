@@ -1,0 +1,46 @@
+{{- /*
+  One publication row.
+  Call with (dict "pub" <entry from data/publications.yaml> "level" <heading level, default 3>).
+*/ -}}
+{{- $p := .pub -}}
+{{- $tag := printf "h%d" (.level | default 3) -}}
+{{- $me := hugo.Data.cv.profile.name -}}
+{{- $authors := $p.authors | htmlEscape -}}
+{{- with $me -}}
+  {{- $authors = replaceRE (printf `(%s\*?)` (. | htmlEscape)) `<strong class="me">$1</strong>` $authors -}}
+{{- end -}}
+<li class="row pub">
+  <p class="row-key">
+    <span class="venue">{{ replace $p.venue "'" "’" }}</span>
+    {{- with $p.award }}
+    {{ if $p.award_url -}}
+    <a class="award" href="{{ $p.award_url }}" target="_blank" rel="noopener noreferrer">{{ . }}</a>
+    {{- else -}}
+    <span class="award">{{ . }}</span>
+    {{- end }}
+    {{- end }}
+  </p>
+  <div class="row-body">
+    {{ printf `<%s class="row-title">` $tag | safeHTML }}
+      {{- if $p.url -}}
+      <a href="{{ $p.url }}" target="_blank" rel="noopener noreferrer">{{ $p.title }}</a>
+      {{- else -}}
+      {{ $p.title }}
+      {{- end -}}
+    {{ printf `</%s>` $tag | safeHTML }}
+    <p class="authors">{{ $authors | safeHTML }}</p>
+    {{- with $p.source }}
+    <p class="row-note">{{ . | markdownify }}</p>
+    {{- end }}
+    {{- with $p.note }}
+    <p class="row-note">{{ . }}</p>
+    {{- end }}
+    {{- with $p.links }}
+    <ul class="link-list" role="list">
+      {{- range . }}
+      <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</li>

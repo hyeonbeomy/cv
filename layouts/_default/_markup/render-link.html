@@ -1,0 +1,4 @@
+{{- /* Markdown links: external ones open in a new tab, as the hand-written links did. */ -}}
+{{- $external := or (hasPrefix .Destination "http://") (hasPrefix .Destination "https://") -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text }}</a>
+{{- /* no trailing newline */ -}}

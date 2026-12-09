@@ -1,61 +1,185 @@
 {{ define "main" }}
+{{- $cv := hugo.Data.cv -}}
+{{- $news := hugo.Data.news -}}
+{{- $pubs := hugo.Data.publications -}}
+{{- $projects := hugo.Data.projects -}}
 
-{{ .Content }}
+{{/* About: the bio from content/_index.md, research interests, latest news item */}}
+<section class="intro" aria-labelledby="about">
+  <h2 id="about" class="visually-hidden">About</h2>
+  <div class="lead">
+    {{ .Content }}
+  </div>
 
-{{/* Intro summary section */}}
-
-{{ if or .Site.Params.homeIntroTitle .Site.Params.homeIntroContent }}
-<div class="intro">
-    {{ with .Site.Params.homeIntroTitle }}
-    <h1>{{ . }}</h1>
-    {{ end }}
-
-    {{ with .Site.Params.homeIntroContent }}
-    <p>{{ . | markdownify }}</p>
-    {{ end }}
-</div>
-{{ end }}
-
-{{/* Social Icons */}}
-
-{{ with site.Params.social }}
-<div class="social-icons">
-    {{- range . }}
-    <a href="{{ trim .url " " | safeURL }}" target="_blank"
-        rel="noopener noreferrer me"
-        title="{{ (.title | default .name) | title }}">
-        {{ partial "svg.html" . }}
-    </a>
+  <dl class="rows">
+    {{- with $cv.interests }}
+    <div class="row">
+      <dt class="row-key">Research interests</dt>
+      <dd class="row-body">
+        <ul class="interests" role="list">
+          {{- range . }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+      </dd>
+    </div>
     {{- end }}
-</div>
+    {{- range first 1 $news }}
+    <div class="row">
+      <dt class="row-key"><a href="#news">Latest news</a></dt>
+      <dd class="row-body latest"><span class="when">{{ .date }}</span> {{ .text | markdownify }}</dd>
+    </div>
+    {{- end }}
+  </dl>
+</section>
+
+{{ with $cv.experience }}
+<section class="sec" aria-labelledby="experience">
+  <h2 class="sec-title" id="experience">Experience</h2>
+  <ol class="rows" role="list">
+    {{- range . }}
+    <li class="row">
+      <p class="row-key">{{ .period }}</p>
+      <div class="row-body">
+        <h3 class="row-title">{{ .title }}</h3>
+        {{- with .detail }}
+        <p class="row-sub">{{ . }}</p>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+</section>
 {{ end }}
 
-{{/* Collection Section */}}
+{{ with $cv.education }}
+<section class="sec" aria-labelledby="education">
+  <h2 class="sec-title" id="education">Education</h2>
+  <ol class="rows" role="list">
+    {{- range . }}
+    <li class="row">
+      <p class="row-key">{{ .period }}</p>
+      <div class="row-body">
+        <h3 class="row-title">{{ .title }}</h3>
+        {{- with .detail }}
+        <p class="row-sub">{{ . }}</p>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{ end }}
 
-{{ if .Site.Params.homeCollection }}
+{{ with $cv.awards }}
+<section class="sec" aria-labelledby="awards">
+  <h2 class="sec-title" id="awards">Awards</h2>
+  <ol class="rows" role="list">
+    {{- range . }}
+    <li class="row">
+      <p class="row-key">{{ .year }}</p>
+      <div class="row-body">
+        <h3 class="row-title">
+          {{- if .url -}}
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>
+          {{- else -}}
+          {{ .title }}
+          {{- end -}}
+        </h3>
+        {{- with .detail }}
+        <p class="row-sub">{{ . }}</p>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{ end }}
 
-<div class="list-container">
-    {{ with .Site.Params.homeCollectionTitle}}
-    <h1> {{ . }} </h1>
-    {{ end }}
+{{/* Publications: entries marked `selected: true`, or else the five most recent */}}
+{{ with $pubs }}
+{{- $list := where . "selected" true -}}
+{{- $label := "Selected publications" -}}
+{{- if not $list -}}
+  {{- $list = first 5 . -}}
+  {{- $label = "Recent publications" -}}
+{{- end }}
+<section class="sec" aria-labelledby="publications">
+  <div class="sec-head">
+    <h2 class="sec-title" id="publications">{{ $label }}</h2>
+    <a class="sec-more" href="{{ "publications/" | relURL }}">All {{ len . }} publications</a>
+  </div>
+  <ol class="rows" role="list">
+    {{- range $list }}
+    {{ partial "pub.html" (dict "pub" . "level" 3) }}
+    {{- end }}
+  </ol>
+</section>
+{{ end }}
 
-    {{ $pages := where .Site.RegularPages "Section" .Site.Params.homeCollection
-    }}
+{{ with $projects }}
+<section class="sec" aria-labelledby="projects">
+  <div class="sec-head">
+    <h2 class="sec-title" id="projects">Projects</h2>
+    <a class="sec-more" href="{{ "projects/" | relURL }}">Project details</a>
+  </div>
+  <ol class="rows" role="list">
+    {{- range . }}
+    <li class="row">
+      <p class="row-key">{{ .period }}</p>
+      <div class="row-body">
+        <h3 class="row-title"><a href="{{ "projects/" | relURL }}#{{ .id }}">{{ .title }}</a></h3>
+        <p class="row-sub{{ if .lead }} is-lead{{ end }}">{{ .role }}</p>
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{ end }}
 
-    {{ $paginationSize := 1}}
-    {{ if (gt .Site.Params.paginationSize 0) }}
-    {{ $paginationSize = .Site.Params.paginationSize }}
-    {{ end }}
+{{/* Reviewing, grouped by year */}}
+{{ with $cv.reviewer }}
+{{- $all := . -}}
+{{- $years := slice -}}
+{{- range . }}{{ if not (in $years .year) }}{{ $years = $years | append .year }}{{ end }}{{ end }}
+<section class="sec" aria-labelledby="reviewer">
+  <h2 class="sec-title" id="reviewer">Reviewer</h2>
+  <ol class="rows rows-tight" role="list">
+    {{- range $y := $years }}
+    <li class="row">
+      <p class="row-key">{{ $y }}</p>
+      <p class="row-body">
+        {{- range $i, $r := where $all "year" $y -}}
+        {{- if $i }}, {{ end -}}
+        {{ $r.venue }}{{ with $r.track }} <span class="track">{{ . }}</span>{{ end }}
+        {{- end -}}
+      </p>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{ end }}
 
-    {{ $paginator := .Paginate $pages $paginationSize }}
-
-    {{ range $index, $page := $paginator.Pages }}
-    {{ partial "post-entry.html" $page}}
-    {{ end }}
-
-    {{ partial "pagination-controls.html" $paginator}}
-
-    {{ end }}
-</div>
+{{/* News: the six most recent, older ones folded away */}}
+{{ with $news }}
+<section class="sec" aria-labelledby="news">
+  <h2 class="sec-title" id="news">News</h2>
+  <ol class="rows rows-tight" role="list">
+    {{- range first 6 . }}
+    {{ partial "news-row.html" . }}
+    {{- end }}
+  </ol>
+  {{- with after 6 . }}
+  <details class="more">
+    <summary>Earlier news ({{ len . }})</summary>
+    <ol class="rows rows-tight" role="list">
+      {{- range . }}
+      {{ partial "news-row.html" . }}
+      {{- end }}
+    </ol>
+  </details>
+  {{- end }}
+</section>
+{{ end }}
 
 {{ end }}
