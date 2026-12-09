@@ -205,8 +205,16 @@ body::before {
 }
 
 @media (max-width: 40rem) {
+  /* Phones: no window frame. The pane runs edge to edge, and still fills
+     the screen when a page is short. */
   .window {
-    margin: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
   }
 
   .masthead {
@@ -265,6 +273,7 @@ body::before {
   }
 
   .content {
+    flex: 1 0 auto;
     padding: 1.6rem var(--pad) 2.5rem;
   }
 }
